@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Video Wizards LLC: video and TV hardware and software</title>
+<meta name="description" content="Hardware and software consulting and development for video and television, including Windows, Android and web applications, with expertise in ATSC 3.0 NextGen TV.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%231a2bc4' d='M0 0h8v8H0z'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='2.5' cy='2.5' r='1'/%3E%3Ccircle cx='5.5' cy='2.5' r='1'/%3E%3Ccircle cx='2.5' cy='5.5' r='1'/%3E%3Ccircle cx='5.5' cy='5.5' r='1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<style>
+:root { --blue: #1a2bc4; --ink: #0c1450; --mist: #e6eaf6; --yellow: #f5e04a; --cyan: #5ce1f2; --green: #6fec86; --pink: #ff9ae6; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 1.125rem/1.6 Archivo, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+h1, h2 { font-stretch: 78%; font-weight: 650; line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.75rem); }
+h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
+h3 { font-size: 1.25rem; font-weight: 650; }
+p { max-width: 36em; }
+a { white-space: nowrap; color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+main :focus-visible { outline-color: var(--blue); }
+.hero { background: var(--blue); color: #fff; }
+.brand { padding-top: 1.75rem; font-weight: 650; }
+.stage { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-top: 3rem; padding-bottom: 4.5rem; }
+.stage p { margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.5; }
+canvas { display: block; width: 100%; aspect-ratio: 1; }
+.tune { display: grid; gap: .5rem; margin-top: 1rem; font-size: 1rem; }
+input { width: 100%; height: 1.75rem; accent-color: var(--yellow); }
+section.wrap { padding-top: clamp(3.5rem, 8vw, 6rem); padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+.split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem clamp(2rem, 5vw, 5rem); }
+dl { display: grid; gap: 2rem; }
+dt { font-size: 1.25rem; font-weight: 650; }
+dd { max-width: 34em; }
+.tv { background: var(--mist); }
+.tv p + p { margin-top: 1rem; }
+.contact p { margin-top: 1rem; }
+footer.wrap { padding-top: 1.5rem; padding-bottom: 2.5rem; font-size: 1rem; }
+@media (max-width: 48rem) { .stage, .split { grid-template-columns: 1fr; } .stage { padding-top: 2rem; } canvas { max-width: 24rem; } }
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap brand">Digital Video Wizards LLC</div>
+<div class="wrap stage">
+<div>
+<h1>Hardware and software for video and television</h1>
+<p>We consult on and develop hardware and software, including Windows, Android and web applications, with specific expertise in ATSC 3.0, the NextGen TV broadcast standard.</p>
+</div>
+<div>
+<canvas id="plot" role="img" aria-label="Constellation diagram: 64 clusters of received signal points that blur together as noise increases"></canvas>
+<label class="tune">Add noise to the signal
+<input id="noise" type="range" min="0" max="100" value="22">
+</label>
+</div>
+</div>
+</header>
+<main>
+<section class="wrap split">
+<h2>What we do</h2>
+<dl>
+<div><dt>Consulting</dt><dd>Technical advice on video and television projects, from hardware to software.</dd></div>
+<div><dt>Hardware</dt><dd>Hardware development for video and TV.</dd></div>
+<div><dt>Windows applications</dt><dd>Desktop software for working with video and TV.</dd></div>
+<div><dt>Android applications</dt><dd>Video and TV apps for Android devices.</dd></div>
+<div><dt>Web applications</dt><dd>Video and TV software that runs in the browser.</dd></div>
+</dl>
+</section>
+<div class="tv">
+<section class="wrap split">
+<h2>ATSC 3.0 NextGen TV</h2>
+<div>
+<p>ATSC 3.0 is the newest over-the-air television standard in the United States. It delivers broadcasts using internet protocols, supports 4K video with high dynamic range, and lets broadcasters run interactive applications alongside their programs.</p>
+<p>That puts broadcast engineering, hardware and application development in the same project. We specialize in where they meet.</p>
+</div>
+</section>
+</div>
+<section class="wrap contact">
+<h2>Contact</h2>
+<p>Email <a href="mailto:jcasey@dvwizard.com">jcasey@dvwizard.com</a> or call <a href="tel:+16316271324">+1 631-627-1324</a>.</p>
+</section>
+</main>
+<footer class="wrap">© 2026 Digital Video Wizards LLC</footer>
+<script>
+const canvas = document.getElementById("plot"), slider = document.getElementById("noise"), ctx = canvas.getContext("2d");
+const colors = ["#f5e04a", "#5ce1f2", "#6fec86", "#ff9ae6"];
+const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+const points = Array.from({ length: 64 * 22 }, (_, i) => ({ x: i % 8, y: (i >> 3) % 8, dx: gauss(), dy: gauss() }));
+function draw() {
+const size = canvas.clientWidth, dpr = window.devicePixelRatio || 1, cell = size / 8;
+canvas.width = canvas.height = size * dpr;
+ctx.scale(dpr, dpr);
+const spread = cell * (0.015 + slider.value / 100 * 0.42);
+for (const p of points) {
+ctx.fillStyle = colors[(p.x > 3 ? 1 : 0) + (p.y > 3 ? 2 : 0)];
+ctx.beginPath();
+ctx.arc((p.x + .5) * cell + p.dx * spread, (p.y + .5) * cell + p.dy * spread, Math.max(1.4, size / 260), 0, 7);
+ctx.fill();
+}
+}
+slider.addEventListener("input", draw);
+window.addEventListener("resize", draw);
+draw();
+</script>
+</body>
+</html>
